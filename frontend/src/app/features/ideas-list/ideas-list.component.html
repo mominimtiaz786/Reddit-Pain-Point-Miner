@@ -1,0 +1,88 @@
+<div class="page-wrap">
+
+  <app-logo />
+
+  <div class="hero">
+    <h1>Find profitable ideas from<br><span>real user frustrations</span></h1>
+    <p>Enter a niche — the miner scans Reddit communities and extracts high-signal SaaS &amp; mobile app opportunities ranked by profitability.</p>
+  </div>
+
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="niche"
+      (keydown)="onKeydown($event)"
+      placeholder="e.g. freelancing, parenting, fitness tracking, remote work..."
+    />
+    <button class="mine-btn" (click)="mine()" [disabled]="loading || !niche.trim()">
+      {{ loading ? 'Mining...' : 'Mine ideas' }}
+    </button>
+  </div>
+
+  <div class="filters">
+    <select [(ngModel)]="filterType" (change)="applyFilters()">
+      <option value="all">All app types</option>
+      <option value="saas">SaaS only</option>
+      <option value="mobile">Mobile app only</option>
+      <option value="both">Works as both</option>
+    </select>
+    <select [(ngModel)]="filterComp" (change)="applyFilters()">
+      <option value="all">Any competition</option>
+      <option value="low">Low competition</option>
+      <option value="medium">Medium competition</option>
+    </select>
+    <select [(ngModel)]="filterEffort" (change)="applyFilters()">
+      <option value="all">Any build effort</option>
+      <option value="low">Low effort</option>
+      <option value="medium">Medium effort</option>
+    </select>
+  </div>
+
+  <div class="chips-row">
+    <span class="chips-label">Try:</span>
+    <div class="chip" (click)="setNiche('remote work productivity')">remote work</div>
+    <div class="chip" (click)="setNiche('solo founders building startups')">solo founders</div>
+    <div class="chip" (click)="setNiche('content creators')">content creators</div>
+    <div class="chip" (click)="setNiche('personal finance budgeting')">personal finance</div>
+    <div class="chip" (click)="setNiche('ADHD productivity')">ADHD + productivity</div>
+    <div class="chip" (click)="setNiche('pet owners')">pet owners</div>
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Scanning Reddit communities for pain points...</p>
+      <div class="loading-step">{{ loadingStep }}</div>
+    </div>
+  }
+
+  @if (error) {
+    <div class="error-box">{{ error }}</div>
+  }
+
+  @if (!loading && filtered.length > 0) {
+    <div class="summary-bar">
+      <div class="sum-card">
+        <div class="sum-label">Ideas found</div>
+        <div class="sum-val">{{ filtered.length }}</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-label">Avg profit score</div>
+        <div class="sum-val">{{ avgScore }}/100</div>
+      </div>
+      <div class="sum-card">
+        <div class="sum-label">High potential</div>
+        <div class="sum-val">{{ highCount }} ideas</div>
+      </div>
+    </div>
+
+    @for (idea of filtered; track idea.uuid) {
+      <app-idea-card [idea]="idea" />
+    }
+  }
+
+  @if (!loading && ideas.length > 0 && filtered.length === 0) {
+    <div class="empty-state">No ideas match your filters. Try adjusting them.</div>
+  }
+
+</div>

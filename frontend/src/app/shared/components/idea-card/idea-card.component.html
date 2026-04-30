@@ -1,0 +1,47 @@
+<div class="idea-card">
+  <div class="idea-top">
+    <div class="idea-name">{{ idea.title }}</div>
+    <div class="score-pill">
+      <div class="score-badge" [class]="scoreClass">{{ idea.score }}</div>
+    </div>
+  </div>
+
+  <div class="tags">
+    <span class="tag tag-sub">{{ idea.targetSubreddits?.[0] || 'r/general' }}</span>
+    <span class="tag tag-mon">{{ idea.monetizationModel }}</span>
+    <span class="tag tag-comp">Competition: {{ idea.competition }}</span>
+    <span class="tag tag-eff">Build: {{ idea.buildEffort }}</span>
+  </div>
+
+  <div class="section-label">Pain point</div>
+  <div class="pain-text">{{ idea.painPoint }}</div>
+
+  <div class="reddit-quote">
+    "{{ idea.sampleRedditQuote }}"
+    <div class="quote-source">— Seen in {{ idea.targetSubreddits?.join(', ') }}</div>
+  </div>
+
+  <div class="metrics-row">
+    <div class="metric-box">
+      <div class="metric-label">Est. TAM</div>
+      <div class="metric-val">{{ idea.estimatedTam }}</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-label">Pricing</div>
+      <div class="metric-val">{{ idea.revenueRange }}</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-label">App type</div>
+      <div class="metric-val">{{ idea.appType }}</div>
+    </div>
+  </div>
+
+  <div class="section-label">MVP features</div>
+  <div class="features-text">{{ idea.mvpFeatures?.join(' · ') }}</div>
+
+  <div class="action-row">
+    <a class="action-btn" [routerLink]="['/idea', idea.uuid, 'deep-dive']">Deep dive →</a>
+    <a class="action-btn" [routerLink]="['/idea', idea.uuid, 'competitors']">Find competitors →</a>
+    <a class="action-btn" [routerLink]="['/idea', idea.uuid, 'build-plan']">Build plan →</a>
+  </div>
+</div>

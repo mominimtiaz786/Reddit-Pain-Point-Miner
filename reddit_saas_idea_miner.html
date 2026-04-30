@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reddit Pain Point Miner</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="page-wrap">
+
+  <div class="logo-row">
+    <div class="logo-icon">
+      <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="9" cy="9" r="7" stroke="#a78bfa" stroke-width="1.5"/>
+        <path d="M6 9.5c.5.8 1.3 1.3 3 1.3s2.5-.5 3-1.3" stroke="#a78bfa" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="6.5" cy="7.5" r="1" fill="#a78bfa"/>
+        <circle cx="11.5" cy="7.5" r="1" fill="#a78bfa"/>
+        <path d="M13.5 5.5l1.5-1.5M4.5 5.5L3 4" stroke="#a78bfa" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="logo-text">Reddit <span>Pain Point</span> Miner</div>
+  </div>
+
+  <div class="hero">
+    <h1>Find profitable ideas from<br><span>real user frustrations</span></h1>
+    <p>Enter a niche — Claude scans Reddit communities and extracts high-signal SaaS & mobile app opportunities ranked by profitability.</p>
+  </div>
+
+  <div class="search-box">
+    <input type="text" id="nicheInput" placeholder="e.g. freelancing, parenting, fitness tracking, remote work..." />
+    <button class="mine-btn" onclick="runMiner()">Mine ideas</button>
+  </div>
+
+  <div class="filters">
+    <select id="filterType">
+      <option value="all">All app types</option>
+      <option value="saas">SaaS only</option>
+      <option value="mobile">Mobile app only</option>
+      <option value="both">Works as both</option>
+    </select>
+    <select id="filterComp">
+      <option value="all">Any competition</option>
+      <option value="low">Low competition</option>
+      <option value="medium">Medium competition</option>
+    </select>
+    <select id="filterEffort">
+      <option value="all">Any build effort</option>
+      <option value="low">Low effort</option>
+      <option value="medium">Medium effort</option>
+    </select>
+  </div>
+
+  <div class="chips-row">
+    <span class="chips-label">Try:</span>
+    <div class="chip" onclick="setNiche('remote work productivity')">remote work</div>
+    <div class="chip" onclick="setNiche('solo founders building startups')">solo founders</div>
+    <div class="chip" onclick="setNiche('content creators')">content creators</div>
+    <div class="chip" onclick="setNiche('personal finance budgeting')">personal finance</div>
+    <div class="chip" onclick="setNiche('ADHD productivity')">ADHD + productivity</div>
+    <div class="chip" onclick="setNiche('pet owners')">pet owners</div>
+  </div>
+
+  <div id="resultsArea"></div>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<div class="page-wrap">
+  <app-logo />
+
+  <div class="insight-header">
+    <a class="back-btn" routerLink="/">← Back to ideas</a>
+    <div class="insight-title">30-Day Build Plan</div>
+    @if (cached) { <span class="cached-badge">Cached</span> }
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Generating your MVP roadmap...</p>
+      <div class="loading-step">Planning tech stack, milestones &amp; customer acquisition...</div>
+    </div>
+  }
+
+  @if (error) { <div class="error-box">{{ error }}</div> }
+
+  @if (content && !loading) {
+    <!-- Tech Stack -->
+    <div class="insight-section">
+      <div class="section-label">Recommended Tech Stack</div>
+      <div class="tech-grid">
+        <div class="tech-item">
+          <div class="tech-label">Frontend</div>
+          <div class="tech-val">{{ content.tech_stack?.frontend }}</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-label">Backend</div>
+          <div class="tech-val">{{ content.tech_stack?.backend }}</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-label">Database</div>
+          <div class="tech-val">{{ content.tech_stack?.database }}</div>
+        </div>
+        <div class="tech-item">
+          <div class="tech-label">Hosting</div>
+          <div class="tech-val">{{ content.tech_stack?.hosting }}</div>
+        </div>
+      </div>
+      @if (content.tech_stack?.reasoning) {
+        <p class="insight-text" style="font-size:13px;">{{ content.tech_stack?.reasoning }}</p>
+      }
+    </div>
+
+    <!-- Week-by-week plan -->
+    <div class="insight-section">
+      <div class="section-label">Week-by-Week Milestones</div>
+      @for (w of content.weeks; track w.week) {
+        <div class="week-card">
+          <div class="week-num">Week {{ w.week }}</div>
+          <div class="week-theme">{{ w.theme }}</div>
+          <ul class="list-items">
+            @for (task of w.tasks; track task) { <li>{{ task }}</li> }
+          </ul>
+          <div class="week-milestone">✓ Milestone: {{ w.milestone }}</div>
+        </div>
+      }
+    </div>
+
+    <!-- First 10 Customers -->
+    <div class="insight-section">
+      <div class="section-label">Getting Your First 10 Customers</div>
+      <div class="insight-card">
+        <p class="insight-card-sub" style="margin-bottom:12px;">{{ content.first_customers?.strategy }}</p>
+
+        @if (content.first_customers?.channels?.length) {
+          <div class="section-label" style="margin-bottom:6px;">Channels</div>
+          <div class="tags" style="margin-bottom:12px;">
+            @for (ch of content.first_customers?.channels ?? []; track ch) {
+              <span class="tag tag-sub">{{ ch }}</span>
+            }
+          </div>
+        }
+
+        @if (content.first_customers?.week_by_week?.length) {
+          <div class="section-label" style="margin-bottom:6px;">Action Plan</div>
+          <ul class="list-items">
+            @for (action of content.first_customers?.week_by_week ?? []; track action; let i = $index) {
+              <li><strong style="color:var(--purple);">Week {{ i + 1 }}:</strong> {{ action }}</li>
+            }
+          </ul>
+        }
+      </div>
+    </div>
+  }
+</div>

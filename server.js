@@ -1,10 +1,16 @@
+require('dotenv').config();
 const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const API_KEY = '';
-const PORT = 8080;
+const API_KEY = process.env.GEMINI_API_KEY;
+const PORT = process.env.PORT || 8080;
+
+if (!API_KEY) {
+  console.error('Error: GEMINI_API_KEY is not set in .env file');
+  process.exit(1);
+}
 
 const MIME = {
   '.html': 'text/html',

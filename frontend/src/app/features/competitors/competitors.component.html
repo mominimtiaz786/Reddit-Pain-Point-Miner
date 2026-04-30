@@ -1,0 +1,73 @@
+<div class="page-wrap">
+  <app-logo />
+
+  <div class="insight-header">
+    <a class="back-btn" routerLink="/">← Back to ideas</a>
+    <div class="insight-title">Competitor Analysis</div>
+    @if (cached) { <span class="cached-badge">Cached</span> }
+  </div>
+
+  @if (loading) {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Researching the competitive landscape...</p>
+      <div class="loading-step">Finding current competitors &amp; analyzing weaknesses...</div>
+    </div>
+  }
+
+  @if (error) { <div class="error-box">{{ error }}</div> }
+
+  @if (content && !loading) {
+    <!-- Market overview -->
+    <div class="insight-section">
+      <div class="section-label">Market Overview</div>
+      <p class="insight-text">{{ content.market_overview }}</p>
+    </div>
+
+    <!-- Competitors -->
+    <div class="insight-section">
+      <div class="section-label">Competitors ({{ content.competitors?.length || 0 }} found)</div>
+      @for (c of content.competitors; track c.name) {
+        <div class="insight-card">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;">
+            <div class="insight-card-title">{{ c.name }}</div>
+            <span style="color:var(--purple); font-family:'DM Mono',monospace; font-size:13px;">{{ c.pricing }}</span>
+          </div>
+          <div class="insight-card-sub">{{ c.description }}</div>
+          @if (c.url) {
+            <div class="competitor-url">{{ c.url }}</div>
+          }
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;">
+            <div>
+              <div class="section-label" style="margin-bottom:6px; color: var(--green);">Strengths</div>
+              <ul class="list-items strength-list">
+                @for (s of c.strengths; track s) { <li>{{ s }}</li> }
+              </ul>
+            </div>
+            <div>
+              <div class="section-label" style="margin-bottom:6px; color: var(--coral);">Weaknesses</div>
+              <ul class="list-items weakness-list">
+                @for (w of c.weaknesses; track w) { <li>{{ w }}</li> }
+              </ul>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    <!-- Market gap & positioning -->
+    <div class="insight-section">
+      <div class="section-label">Market Gap</div>
+      <div class="insight-card">
+        <p class="insight-card-sub">{{ content.market_gap }}</p>
+      </div>
+    </div>
+
+    <div class="insight-section">
+      <div class="section-label">Positioning Strategy</div>
+      <div class="insight-card">
+        <p class="insight-card-sub">{{ content.positioning }}</p>
+      </div>
+    </div>
+  }
+</div>
